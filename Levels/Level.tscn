@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://doiqiywft8x83" path="res://Levels/level_script.gd" id="1_q1cbv"]
 [ext_resource type="PackedScene" uid="uid://b5uje7eo43owh" path="res://Player/Rocketman.tscn" id="2_24c1m"]
 [ext_resource type="PackedScene" uid="uid://dmvhq2xv1vlal" path="res://Network/JoinScreenUI.tscn" id="2_q1cbv"]
+[ext_resource type="PackedScene" uid="uid://dwe6gp78helru" path="res://AI Director/AI_Director.tscn" id="4_wbw1h"]
+[ext_resource type="PackedScene" uid="uid://bkacnsvaflvo" path="res://Enemies/EnemySpawnLocation.tscn" id="5_286st"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_soy7k"]
+vertices = PackedVector3Array(-49.5, 1, 0, -24, 1, 0, -24, 1, -2.5, -22.25, 1, -2.75, -22.5, 1, -49.5, -49.5, 1, -49.5, -20.25, 1, -2.75, -20, 1, -49.5, 35.75, 1, -2.75, 36, 1, 0, 49.5, 1, 0, 49.5, 1, -49.5, -18.5, 1, -2.5, 30.75, 1, -2.75, -18.5, 1, 0, 30.5, 1, 0, -23, 5, -1.75, -23, 5, 1.75, -19.5, 5, 1.75, -19.5, 5, -1.75, 31.5, 5, -1.75, 31.5, 5, 1.75, 35, 5, 1.75, 35, 5, -1.75, -22.75, 1, -1.5, -22.75, 1, 1.5, -19.75, 1, 1.5, -19.75, 1, -1.5, 31.75, 1, -1.5, 31.75, 1, 1.5, 34.75, 1, 1.5, 34.75, 1, -1.5, -24, 1, 2.5, -22.25, 1, 2.75, -49.5, 1, 49.5, -22.5, 1, 49.5, 35.75, 1, 2.75, 49.5, 1, 49.5, -18.5, 1, 2.5, -20.25, 1, 2.75, -20, 1, 49.5, 30.75, 1, 2.75)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(3, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(6, 7, 12), PackedInt32Array(12, 7, 13), PackedInt32Array(13, 7, 11), PackedInt32Array(11, 8, 13), PackedInt32Array(14, 12, 15), PackedInt32Array(15, 12, 13), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(27, 26, 24), PackedInt32Array(24, 26, 25), PackedInt32Array(31, 30, 28), PackedInt32Array(28, 30, 29), PackedInt32Array(0, 1, 32), PackedInt32Array(32, 33, 0), PackedInt32Array(0, 33, 35), PackedInt32Array(0, 35, 34), PackedInt32Array(9, 10, 36), PackedInt32Array(36, 10, 37), PackedInt32Array(39, 38, 40), PackedInt32Array(40, 38, 41), PackedInt32Array(40, 41, 37), PackedInt32Array(41, 36, 37), PackedInt32Array(14, 15, 38), PackedInt32Array(38, 15, 41), PackedInt32Array(33, 39, 35), PackedInt32Array(35, 39, 40)]
 
 [sub_resource type="BoxMesh" id="BoxMesh_a8avo"]
 
@@ -31,15 +37,40 @@ offset_bottom = -36.983704
 [node name="PlayerSpawnLocation" type="Node3D" parent="." unique_id=700157426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5116796, 0)
 
-[node name="LevelFloor" type="StaticBody3D" parent="." unique_id=1833624777]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=672945167]
+navigation_mesh = SubResource("NavigationMesh_soy7k")
+
+[node name="LevelFloor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1833624777]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
 collision_layer = 2
 collision_mask = 5
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelFloor" unique_id=1229443153]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/LevelFloor" unique_id=1229443153]
 mesh = SubResource("BoxMesh_a8avo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelFloor" unique_id=1180949313]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/LevelFloor" unique_id=1180949313]
+shape = SubResource("BoxShape3D_soy7k")
+
+[node name="Box" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1343625520]
+transform = Transform3D(4.265, 0, 0, 0, 4.265, 0, 0, 0, 4.265, -21.137241, 2.4855394, 0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Box" unique_id=1158062137]
+mesh = SubResource("BoxMesh_a8avo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Box" unique_id=931831951]
+shape = SubResource("BoxShape3D_soy7k")
+
+[node name="Box2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=158635325]
+transform = Transform3D(4.265, 0, 0, 0, 4.265, 0, 0, 0, 4.265, 33.292564, 2.4855394, 0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Box2" unique_id=1183926338]
+mesh = SubResource("BoxMesh_a8avo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Box2" unique_id=781421432]
 shape = SubResource("BoxShape3D_soy7k")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=113362324]
@@ -50,28 +81,6 @@ compositor = SubResource("Compositor_q1cbv")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2083088365]
 transform = Transform3D(-0.5205065, -0.59533507, -0.6120859, -0.85385776, 0.36291265, 0.37312397, 4.19519e-08, 0.71684766, -0.69722986, 0, 31.081068, 0)
 
-[node name="Box" type="StaticBody3D" parent="." unique_id=1343625520]
-transform = Transform3D(4.265, 0, 0, 0, 4.265, 0, 0, 0, 4.265, -21.137241, 2.4855394, 0)
-collision_layer = 2
-collision_mask = 5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=1158062137]
-mesh = SubResource("BoxMesh_a8avo")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Box" unique_id=931831951]
-shape = SubResource("BoxShape3D_soy7k")
-
-[node name="Box2" type="StaticBody3D" parent="." unique_id=158635325]
-transform = Transform3D(4.265, 0, 0, 0, 4.265, 0, 0, 0, 4.265, 33.292564, 2.4855394, 0)
-collision_layer = 2
-collision_mask = 5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Box2" unique_id=1183926338]
-mesh = SubResource("BoxMesh_a8avo")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Box2" unique_id=781421432]
-shape = SubResource("BoxShape3D_soy7k")
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=458294706]
 _spawnable_scenes = PackedStringArray("uid://b5uje7eo43owh")
 spawn_path = NodePath("../Players")
@@ -80,6 +89,17 @@ spawn_path = NodePath("../Players")
 _spawnable_scenes = PackedStringArray("uid://cs6t87r04pi7", "uid://cx4rpappv3sv")
 spawn_path = NodePath("../Projectiles")
 
+[node name="EnemySpawner" type="MultiplayerSpawner" parent="." unique_id=2058488412]
+_spawnable_scenes = PackedStringArray("uid://ch6bvekfvbr7f")
+spawn_path = NodePath("../Enemies")
+
 [node name="Players" type="Node3D" parent="." unique_id=303599265]
 
 [node name="Projectiles" type="Node3D" parent="." unique_id=345904058]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=521786605]
+
+[node name="AI Director" parent="." unique_id=2046262066 instance=ExtResource("4_wbw1h")]
+
+[node name="EnemySpawnLocation" parent="." unique_id=553170869 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6026368, 30.190962)

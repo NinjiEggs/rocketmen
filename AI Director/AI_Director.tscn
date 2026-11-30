@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dwe6gp78helru"]
+
+[ext_resource type="Script" uid="uid://b1n1utm2qfkvd" path="res://AI Director/ai_director_script.gd" id="1_243s5"]
+[ext_resource type="Script" uid="uid://cayy2x70xyocs" path="res://AI Director/Events/Event_Class.gd" id="2_b0vwn"]
+[ext_resource type="Resource" uid="uid://bdqggc24luyxn" path="res://AI Director/Events/Raid/Raid.tres" id="3_wws0t"]
+
+[node name="AI Director" type="Node" unique_id=2046262066]
+script = ExtResource("1_243s5")
+allowedEvents = Array[ExtResource("2_b0vwn")]([ExtResource("3_wws0t")])
+favorInfluence = 100
+enableFavorOverride = true
+favorOverride = 2
+
+[node name="Event Handler" type="Node" parent="." unique_id=1188978943]
+
+[node name="Event Timer" type="Timer" parent="." unique_id=936267937]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Event Timer" to="." method="_on_event_timer_timeout"]

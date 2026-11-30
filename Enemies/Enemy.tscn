@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ch6bvekfvbr7f"]
+
+[ext_resource type="Script" uid="uid://25a63t7qbbfi" path="res://Enemies/Enemy_Script.gd" id="1_bkvnc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a8avo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_soy7k"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1906472249]
+script = ExtResource("1_bkvnc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1414397435]
+mesh = SubResource("CapsuleMesh_a8avo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1804234804]
+shape = SubResource("CapsuleShape3D_soy7k")
