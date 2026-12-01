@@ -33,7 +33,7 @@ properties/4/path = NodePath("Weapons/SniperPivot:visible")
 properties/4/spawn = true
 properties/4/replication_mode = 2
 
-[node name="Rocketman" type="CharacterBody3D" unique_id=2015102740]
+[node name="Rocketman" type="CharacterBody3D" unique_id=2015102740 groups=["Player"]]
 collision_mask = 6
 script = ExtResource("1_uk33d")
 

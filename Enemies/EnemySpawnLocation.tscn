@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://bowl8o2w3d8c" path="res://Enemies/enemy_spawn_location.gd" id="1_bh650"]
 
-[node name="EnemySpawnLocation" type="Node3D" unique_id=553170869]
+[node name="EnemySpawnLocation" type="Node3D" unique_id=553170869 groups=["EnemySpawnLocation"]]
 script = ExtResource("1_bh650")

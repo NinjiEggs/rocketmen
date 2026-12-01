@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dmvhq2xv1vlal" path="res://Network/JoinScreenUI.tscn" id="2_q1cbv"]
 [ext_resource type="PackedScene" uid="uid://dwe6gp78helru" path="res://AI Director/AI_Director.tscn" id="4_wbw1h"]
 [ext_resource type="PackedScene" uid="uid://bkacnsvaflvo" path="res://Enemies/EnemySpawnLocation.tscn" id="5_286st"]
+[ext_resource type="PackedScene" uid="uid://b25tv7hp36poy" path="res://AI Director/Events/Weather/particle_spawn_location.tscn" id="6_q1ycg"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_soy7k"]
 vertices = PackedVector3Array(-49.5, 1, 0, -24, 1, 0, -24, 1, -2.5, -22.25, 1, -2.75, -22.5, 1, -49.5, -49.5, 1, -49.5, -20.25, 1, -2.75, -20, 1, -49.5, 35.75, 1, -2.75, 36, 1, 0, 49.5, 1, 0, 49.5, 1, -49.5, -18.5, 1, -2.5, 30.75, 1, -2.75, -18.5, 1, 0, 30.5, 1, 0, -23, 5, -1.75, -23, 5, 1.75, -19.5, 5, 1.75, -19.5, 5, -1.75, 31.5, 5, -1.75, 31.5, 5, 1.75, 35, 5, 1.75, 35, 5, -1.75, -22.75, 1, -1.5, -22.75, 1, 1.5, -19.75, 1, 1.5, -19.75, 1, -1.5, 31.75, 1, -1.5, 31.75, 1, 1.5, 34.75, 1, 1.5, 34.75, 1, -1.5, -24, 1, 2.5, -22.25, 1, 2.75, -49.5, 1, 49.5, -22.5, 1, 49.5, 35.75, 1, 2.75, 49.5, 1, 49.5, -18.5, 1, 2.5, -20.25, 1, 2.75, -20, 1, 49.5, 30.75, 1, 2.75)
@@ -27,6 +28,8 @@ ambient_light_color = Color(0.40337542, 0.32505006, 0.47829723, 1)
 [node name="Level" type="Node" unique_id=1884381660]
 script = ExtResource("1_q1cbv")
 playerScene = ExtResource("2_24c1m")
+
+[node name="AI Director" parent="." unique_id=2046262066 instance=ExtResource("4_wbw1h")]
 
 [node name="JoinScreen" parent="." unique_id=927066424 instance=ExtResource("2_q1cbv")]
 offset_left = 704.2185
@@ -99,7 +102,25 @@ spawn_path = NodePath("../Enemies")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=521786605]
 
-[node name="AI Director" parent="." unique_id=2046262066 instance=ExtResource("4_wbw1h")]
+[node name="EnemySpawnLocations" type="Node3D" parent="." unique_id=1596949727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.618988, 0)
 
-[node name="EnemySpawnLocation" parent="." unique_id=553170869 instance=ExtResource("5_286st")]
+[node name="EnemySpawnLocation" parent="EnemySpawnLocations" unique_id=553170869 instance=ExtResource("5_286st")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3809524, 30.190962)
+
+[node name="EnemySpawnLocation2" parent="EnemySpawnLocations" unique_id=1968593062 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3809524, -32.896362)
+
+[node name="EnemySpawnLocation3" parent="EnemySpawnLocations" unique_id=1627769712 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.991463, 4.3809524, -32.896362)
+
+[node name="EnemySpawnLocation4" parent="EnemySpawnLocations" unique_id=1302491069 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.991463, 4.3809524, 24.096138)
+
+[node name="EnemySpawnLocation6" parent="EnemySpawnLocations" unique_id=708033142 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.15139, 4.3809524, -28.22491)
+
+[node name="EnemySpawnLocation5" parent="EnemySpawnLocations" unique_id=618146416 instance=ExtResource("5_286st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.15139, 4.3809524, 24.096138)
+
+[node name="ParticleSpawnLocation" parent="." unique_id=1036441516 instance=ExtResource("6_q1ycg")]

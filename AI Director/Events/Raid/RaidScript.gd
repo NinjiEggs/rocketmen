@@ -4,7 +4,7 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var sceneRoot : = get_tree().current_scene
-	var enemySpawners = sceneRoot.find_children("*", "EnemySpawnLocation", true)
+	var enemySpawners = sceneRoot.get_tree().get_nodes_in_group("EnemySpawnLocation")
 	var eventScale = EventParameters.globalPoints * EventParameters.eventScaleMultiplier
 	print ("Function Entered")
 	if eventScale >= 1.0:

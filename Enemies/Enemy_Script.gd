@@ -8,12 +8,11 @@ var jumpVelocity = 4.5
 
 func _physics_process(delta: float) -> void:
 	
-	velocity = Vector3.ZERO
 	
 	# gets a reference to the player if one doesnt exist
 	if playerRef == null:
 		var sceneRoot = get_tree().current_scene
-		var playerArray = sceneRoot.find_children("*", "Player", false)
+		var playerArray = get_tree().get_nodes_in_group("Player")
 		if playerArray.is_empty() == false:
 			playerRef = playerArray.pick_random()
 	
@@ -23,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if playerRef != null:
+	if is_instance_valid(playerRef):
 		navAgent.set_target_position(playerRef.global_position)
 		var nextPoint = navAgent.get_next_path_position()
 		velocity = (nextPoint - global_position).normalized() * Speed

@@ -29,4 +29,4 @@ func _on_hurtbox_body_entered(body: Node3D) -> void:
 	if body.has_method("applyKnockup"):
 		body.applyKnockup(knockupTime, $".", knockIntensity)
 		body.currentAirJumps = body.maxAirJumps
-		print ("gay")
+		

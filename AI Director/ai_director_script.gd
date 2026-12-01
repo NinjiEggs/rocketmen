@@ -3,7 +3,7 @@ extends Node
 ## All events that are allowed to occur when the Event Timer fires
 @export var allowedEvents : Array[Event]
 ## Overrides the Event Timer's wait time to the new value if it is not equal to 0
-@export var timerOverride : float = 0
+#@export var timerOverride : float = 0.0
 
 var normalEvents : Array[Event]
 var weatherEvents : Array[Event]
@@ -30,8 +30,8 @@ func _ready() -> void:
 	else:
 		directorFavor = favorOverride
 	
-	if timerOverride != 0:
-		$"Event Timer".wait_time = timerOverride
+	#if timerOverride != 0:
+		#$"Event Timer".wait_time = timerOverride
 	
 	for eachEvent in allowedEvents:
 		match eachEvent.eventType:
