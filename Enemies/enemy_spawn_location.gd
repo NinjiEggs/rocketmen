@@ -7,6 +7,6 @@ func spawnEnemy() -> void:
 	if not multiplayer.is_server():
 		return
 	var Enemy := enemyToSpawn.instantiate()
-	Enemy.position = $".".position
+	Enemy.position = $".".global_position
 	get_tree().current_scene.get_node("Enemies").add_child(Enemy, true)
 	print ("Enemy Spawned")
