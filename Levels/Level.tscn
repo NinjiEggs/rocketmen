@@ -102,4 +102,4 @@ spawn_path = NodePath("../Enemies")
 [node name="AI Director" parent="." unique_id=2046262066 instance=ExtResource("4_wbw1h")]
 
 [node name="EnemySpawnLocation" parent="." unique_id=553170869 instance=ExtResource("5_286st")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6026368, 30.190962)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3809524, 30.190962)
