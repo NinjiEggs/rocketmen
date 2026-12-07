@@ -40,6 +40,8 @@ var cannon
 func _ready() -> void:
 	if is_multiplayer_authority():
 		$CameraPivot/Camera3D.make_current()
+	else:
+		$CanvasLayer.queue_free()
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -76,15 +78,7 @@ func _physics_process(delta: float) -> void:
 				shootBomb.rpc_id(1, bombProjectileSpawn.global_position, bombProjectileSpawn.global_rotation)
 			2:
 				if $Weapons/SniperPivot/Sniper/RayCast3D.is_colliding():
-					var collidingBody = $Weapons/SniperPivot/Sniper/RayCast3D.get_collider()
-					if collidingBody.is_in_group("Enemy"):
-						if collidingBody.has_method("takeDamage"):
-							collidingBody.takeDamage(100, self)
-						
-					if collidingBody.is_in_group("Player"):
-						if collidingBody.has_method("takeDamage"):
-							collidingBody.takeDamage(70, self)
-						print ("SNIPE!")
+					Snipe.rpc_id(1, $Weapons/SniperPivot/Sniper/RayCast3D.get_collider().get_path())
 		
 	# Add the gravity.
 	if not is_on_floor():
@@ -150,3 +144,17 @@ func takeDamage(Damage : int, Attacker) -> void:
 		position = get_tree().get_first_node_in_group("PlayerSpawnLocation").global_position
 		currentHealth = maxHealth
 	print ("Health: ", currentHealth)
+
+@rpc("any_peer", "call_local", "reliable")
+func Snipe(targetPath : NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return
+	var Target = get_node_or_null(targetPath)
+	if Target == null or not Target.has_method("takeDamage"):
+		return
+	if Target.is_in_group("Enemy"):
+		Target.takeDamage(100, self)
+	elif Target.is_in_group("Player"):
+		Target.takeDamage(70, self)
