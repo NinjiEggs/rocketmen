@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dwe6gp78helru" path="res://AI Director/AI_Director.tscn" id="4_wbw1h"]
 [ext_resource type="PackedScene" uid="uid://bkacnsvaflvo" path="res://Enemies/EnemySpawnLocation.tscn" id="5_286st"]
 [ext_resource type="PackedScene" uid="uid://b25tv7hp36poy" path="res://AI Director/Events/Weather/particle_spawn_location.tscn" id="6_q1ycg"]
+[ext_resource type="PackedScene" uid="uid://b7g1e8akb26yi" path="res://AI Director/Events/Normal/MeteorSpawnLocation.tscn" id="7_y3x56"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_soy7k"]
 vertices = PackedVector3Array(-49.5, 1, 0, -24, 1, 0, -24, 1, -2.5, -22.25, 1, -2.75, -22.5, 1, -49.5, -49.5, 1, -49.5, -20.25, 1, -2.75, -20, 1, -49.5, 35.75, 1, -2.75, 36, 1, 0, 49.5, 1, 0, 49.5, 1, -49.5, -18.5, 1, -2.5, 30.75, 1, -2.75, -18.5, 1, 0, 30.5, 1, 0, -23, 5, -1.75, -23, 5, 1.75, -19.5, 5, 1.75, -19.5, 5, -1.75, 31.5, 5, -1.75, 31.5, 5, 1.75, 35, 5, 1.75, 35, 5, -1.75, -22.75, 1, -1.5, -22.75, 1, 1.5, -19.75, 1, 1.5, -19.75, 1, -1.5, 31.75, 1, -1.5, 31.75, 1, 1.5, 34.75, 1, 1.5, 34.75, 1, -1.5, -24, 1, 2.5, -22.25, 1, 2.75, -49.5, 1, 49.5, -22.5, 1, 49.5, 35.75, 1, 2.75, 49.5, 1, 49.5, -18.5, 1, 2.5, -20.25, 1, 2.75, -20, 1, 49.5, 30.75, 1, 2.75)
@@ -37,7 +38,7 @@ offset_top = -36.98371
 offset_right = 704.2185
 offset_bottom = -36.983704
 
-[node name="PlayerSpawnLocation" type="Node3D" parent="." unique_id=700157426]
+[node name="PlayerSpawnLocation" type="Node3D" parent="." unique_id=700157426 groups=["PlayerSpawnLocation"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5116796, 0)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=672945167]
@@ -124,3 +125,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.15139, 4.3809524, -28.224
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.15139, 4.3809524, 24.096138)
 
 [node name="ParticleSpawnLocation" parent="." unique_id=1036441516 instance=ExtResource("6_q1ycg")]
+
+[node name="MeteorSpawnLocations" type="Node3D" parent="." unique_id=1193565385]
+
+[node name="MeteorSpawnLocation" parent="MeteorSpawnLocations" unique_id=181522056 instance=ExtResource("7_y3x56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 61.9013, 81.61145)
+
+[node name="MeteorSpawnLocation2" parent="MeteorSpawnLocations" unique_id=1858824918 instance=ExtResource("7_y3x56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 61.9013, -97.28234)

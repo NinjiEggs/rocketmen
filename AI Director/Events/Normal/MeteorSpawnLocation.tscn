@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7g1e8akb26yi"]
+
+[ext_resource type="Script" uid="uid://cq054gtvfpqne" path="res://AI Director/Events/Normal/meteor_spawn_location.gd" id="1_13odn"]
+
+[node name="MeteorSpawnLocation" type="Node3D" unique_id=181522056 groups=["MeteorSpawnLocation"]]
+script = ExtResource("1_13odn")

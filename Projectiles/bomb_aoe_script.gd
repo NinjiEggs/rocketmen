@@ -1,9 +1,9 @@
 extends Node3D
 
-var firstGrowthCycleFinished : bool = false
+var firstGrowthCycleFinished : bool = false                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
 @onready var AOEMesh : MeshInstance3D = $BombAOEMesh
 @onready var Hurtbox : Area3D = $Hurtbox
-var originalParent
+var originalParent : Player
 var Damage : float = 30
 var knockupTime : float = 1
 var knockIntensity : float = 10
@@ -29,4 +29,11 @@ func _on_hurtbox_body_entered(body: Node3D) -> void:
 	if body.has_method("applyKnockup"):
 		body.applyKnockup(knockupTime, $".", knockIntensity)
 		body.currentAirJumps = body.maxAirJumps
-		
+	
+	if body.is_in_group("Enemy"):
+		if body.has_method("takeDamage"):
+			body.takeDamage(Damage, originalParent)
+	
+	if body.is_in_group("Player"):
+		if body.has_method("takeDamage"):
+			body.takeDamage(Damage, originalParent)

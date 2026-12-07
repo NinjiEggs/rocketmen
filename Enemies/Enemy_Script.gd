@@ -4,6 +4,8 @@ var playerRef = null
 var Speed = 5.0
 var jumpVelocity = 4.5
 
+var Health : float = 100.0
+
 @onready var navAgent = $NavigationAgent3D
 
 func _physics_process(delta: float) -> void:
@@ -27,6 +29,13 @@ func _physics_process(delta: float) -> void:
 		var nextPoint = navAgent.get_next_path_position()
 		velocity = (nextPoint - global_position).normalized() * Speed
 		
-		
+	
 	
 	move_and_slide()
+
+func takeDamage(Damage : int, Attacker) -> void:
+	Health -= Damage
+	if Health <= 0.0:
+		if Attacker.is_in_group("Player"):
+			Attacker.Points += 10
+		queue_free()

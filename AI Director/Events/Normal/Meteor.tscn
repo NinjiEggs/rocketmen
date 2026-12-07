@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c2s8ciua60sqa"]
+
+[ext_resource type="Script" uid="uid://cwwkw5b65jn2b" path="res://AI Director/Events/Normal/MeteorScript.gd" id="1_rsv1n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_soy7k"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_soy7k"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a8avo"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rsv1n"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Meteor" type="RigidBody3D" unique_id=648260630]
+transform = Transform3D(17.28, 0, 0, 0, 17.28, 0, 0, 0, 17.28, 0, 0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_rsv1n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=808479006]
+shape = SubResource("SphereShape3D_soy7k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1927095689]
+mesh = SubResource("SphereMesh_soy7k")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1737799736]
+transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=237032274]
+shape = SubResource("SphereShape3D_a8avo")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=507147893]
+replication_config = SubResource("SceneReplicationConfig_rsv1n")

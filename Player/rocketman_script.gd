@@ -21,9 +21,9 @@ var lastKnockSource
 
 # other
 var currentWeaponIndex : int = 1
+var Points : int = 0
 
-### upgradeables
-# movement upgradeables
+# movement
 const SPEED = 10.0
 const JUMP_VELOCITY = 7
 @export var maxAirJumps : int = 2
@@ -128,6 +128,16 @@ func shootBomb(spawn_position: Vector3, spawn_rotation: Vector3) -> void:
 	var bomb := Bomb.instantiate()
 	bomb.position = spawn_position
 	bomb.rotation = spawn_rotation
+	bomb.originalParent = self
 	
 	get_tree().current_scene.get_node("Projectiles").add_child(bomb, true)
 	
+
+func takeDamage(Damage : int, Attacker) -> void:
+	if Attacker != self:
+		currentHealth -= Damage
+	if currentHealth <= 0.0:
+		if Attacker.is_in_group("Player"):
+			Attacker.Points += 50
+		position = get_tree().get_first_node_in_group("PlayerSpawnLocation").global_position
+	print ("Health: ", currentHealth)

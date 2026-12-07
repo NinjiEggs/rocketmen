@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Event" format=3 uid="uid://denfprylwa4pl"]
+
+[ext_resource type="Script" uid="uid://cayy2x70xyocs" path="res://AI Director/Events/Event_Class.gd" id="1_rcmrx"]
+
+[resource]
+script = ExtResource("1_rcmrx")
+eventScript = "res://AI Director/Events/Normal/MeteorEventScript.gd"
+metadata/_custom_type_script = "uid://cayy2x70xyocs"

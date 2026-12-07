@@ -9,7 +9,7 @@ var normalEvents : Array[Event]
 var weatherEvents : Array[Event]
 var violentEvents : Array[Event]
 ## Weighting that will influence how frequent directorFavor will come into play. Recommended between 0 and 100
-@export var favorInfluence : int = 20
+@export var favorInfluence : int = 5
 ## enables favorOverride to be used instead of a random directorFavor being chosen
 @export var enableFavorOverride : bool = false
 ## directorFavor will be set to this type instead of a random one on _ready. Must be enabled with enableFavorOverride
@@ -71,7 +71,7 @@ func activateEvent(eventToActivate : EventParameters.eventTypes) -> void:
 		EventParameters.eventTypes.WEATHER:
 			var randomEvent = weatherEvents.pick_random()
 			reattachScript(randomEvent)
-		EventParameters.eventTypes.VIOLENT:
+		EventParameters.eventTypes.VIOLENT                 :
 			var randomEvent = violentEvents.pick_random()
 			reattachScript(randomEvent)
 
