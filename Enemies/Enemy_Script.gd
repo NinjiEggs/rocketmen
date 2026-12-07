@@ -37,5 +37,5 @@ func takeDamage(Damage : int, Attacker) -> void:
 	Health -= Damage
 	if Health <= 0.0:
 		if Attacker.is_in_group("Player"):
-			Attacker.Points += 10
+			Attacker.Points += 50
 		queue_free()

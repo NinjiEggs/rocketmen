@@ -1,4 +1,5 @@
 extends Node
+class_name AI_Director
 
 ## All events that are allowed to occur when the Event Timer fires
 @export var allowedEvents : Array[Event]
@@ -13,8 +14,13 @@ var violentEvents : Array[Event]
 ## enables favorOverride to be used instead of a random directorFavor being chosen
 @export var enableFavorOverride : bool = false
 ## directorFavor will be set to this type instead of a random one on _ready. Must be enabled with enableFavorOverride
-@export var favorOverride : EventParameters.eventTypes
-var directorFavor : EventParameters.eventTypes
+@export var favorOverride : EventTypes.eventTypes
+var directorFavor : EventTypes.eventTypes
+
+#points
+var globalPoints : int = 0
+var eventScaleMultiplier : float = 0.01
+var playerList : Array[Player]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,11 +28,11 @@ func _ready() -> void:
 		var randOfThree : int = randi_range(1, 3)
 		match randOfThree:
 			1:
-				directorFavor = EventParameters.eventTypes.NORMAL
+				directorFavor = EventTypes.eventTypes.NORMAL
 			2:
-				directorFavor = EventParameters.eventTypes.WEATHER
+				directorFavor = EventTypes.eventTypes.WEATHER
 			3:
-				directorFavor = EventParameters.eventTypes.VIOLENT
+				directorFavor = EventTypes.eventTypes.VIOLENT
 	else:
 		directorFavor = favorOverride
 	
@@ -35,15 +41,15 @@ func _ready() -> void:
 	
 	for eachEvent in allowedEvents:
 		match eachEvent.eventType:
-			EventParameters.eventTypes.NORMAL:
+			EventTypes.eventTypes.NORMAL:
 				normalEvents.append(eachEvent)
-			EventParameters.eventTypes.WEATHER:
+			EventTypes.eventTypes.WEATHER:
 				weatherEvents.append(eachEvent)
-			EventParameters.eventTypes.VIOLENT:
+			EventTypes.eventTypes.VIOLENT:
 				violentEvents.append(eachEvent)
 
 func _on_event_timer_timeout() -> void:
-	var nextEventType : EventParameters.eventTypes
+	var nextEventType : EventTypes.eventTypes
 	var checkBias : int = randi_range(0, 100)
 	if checkBias <= favorInfluence:
 		nextEventType = directorFavor
@@ -51,27 +57,27 @@ func _on_event_timer_timeout() -> void:
 		var randEvent : int = randi_range(1, 3)
 		match randEvent:
 			1:
-				nextEventType = EventParameters.eventTypes.NORMAL
+				nextEventType = EventTypes.eventTypes.NORMAL
 				print("Normal")
 			2:
-				nextEventType = EventParameters.eventTypes.WEATHER
+				nextEventType = EventTypes.eventTypes.WEATHER
 				print("Weather")
 			3:
-				nextEventType = EventParameters.eventTypes.VIOLENT
+				nextEventType = EventTypes.eventTypes.VIOLENT
 				print("Violent")
 	activateEvent(nextEventType)
 	print("TIMER FIRED")
 	
 
-func activateEvent(eventToActivate : EventParameters.eventTypes) -> void:
+func activateEvent(eventToActivate : EventTypes.eventTypes) -> void:
 	match eventToActivate:
-		EventParameters.eventTypes.NORMAL:
+		EventTypes.eventTypes.NORMAL:
 			var randomEvent = normalEvents.pick_random()
 			reattachScript(randomEvent)
-		EventParameters.eventTypes.WEATHER:
+		EventTypes.eventTypes.WEATHER:
 			var randomEvent = weatherEvents.pick_random()
 			reattachScript(randomEvent)
-		EventParameters.eventTypes.VIOLENT                 :
+		EventTypes.eventTypes.VIOLENT                 :
 			var randomEvent = violentEvents.pick_random()
 			reattachScript(randomEvent)
 
@@ -80,3 +86,12 @@ func reattachScript(eventToReattach : Event) -> void:
 	var eventScript = load(eventToReattach.eventScript)
 	$"Event Handler".set_script(eventScript)
 	$"Event Handler".notification(NOTIFICATION_READY)
+
+
+func _on_global_points_refresh_timeout() -> void:
+	globalPoints = 0
+	playerList.clear()
+	for i in get_tree().get_nodes_in_group("Player"):
+		playerList.append(i)
+	for i in playerList:
+		globalPoints += i.Points

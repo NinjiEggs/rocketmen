@@ -5,7 +5,7 @@ extends Node
 func _ready() -> void:
 	var sceneRoot : = get_tree().current_scene
 	var enemySpawners : = sceneRoot.get_tree().get_nodes_in_group("EnemySpawnLocation")
-	var eventScale = EventParameters.globalPoints * EventParameters.eventScaleMultiplier
+	var eventScale = get_parent().globalPoints * get_parent().eventScaleMultiplier
 	print ("Function Entered")
 	if eventScale >= 1.0:
 		var roundedScale = int(roundf(eventScale))

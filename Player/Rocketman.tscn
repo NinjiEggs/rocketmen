@@ -33,6 +33,17 @@ properties/4/path = NodePath("Weapons/SniperPivot:visible")
 properties/4/spawn = true
 properties/4/replication_mode = 2
 
+[sub_resource type="GDScript" id="GDScript_8xbvg"]
+script/source = "extends Control
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$PlayerStatContainer/VBoxContainer/HealthBar.value = $\"../..\".currentHealth
+	$PlayerStatContainer/VBoxContainer/FuelBar.value = $\"../..\".currentFuel
+	$PointsContainer/VBoxContainer/GlobalPointsLabel.text = \"Global Points: \" + str(get_tree().get_first_node_in_group(\"AI_Director\").globalPoints)
+	$PointsContainer/VBoxContainer/PointsLabel.text = \"Your Points: \" + str($\"../..\".Points)
+"
+
 [node name="Rocketman" type="CharacterBody3D" unique_id=2015102740 groups=["Player"]]
 collision_mask = 6
 script = ExtResource("1_uk33d")
@@ -96,11 +107,79 @@ near = 0.001
 
 [node name="RayCast3D" type="RayCast3D" parent="Weapons/SniperPivot/Sniper" unique_id=1776288260]
 transform = Transform3D(1, 0, 0, 0, -100, -1.509958e-07, 0, 1.509958e-05, -1, 0, 0.987683, 0.007380843)
+collision_mask = 9
 
 [node name="KnockupTimer" type="Timer" parent="." unique_id=226439524]
 one_shot = true
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=50833379]
 replication_config = SubResource("SceneReplicationConfig_2341e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1133467647]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=356349555]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = SubResource("GDScript_8xbvg")
+
+[node name="PointsContainer" type="AspectRatioContainer" parent="CanvasLayer/HUD" unique_id=131823239]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.356
+anchor_right = 0.648
+anchor_bottom = 0.187
+offset_left = -0.11199951
+offset_right = -0.49597168
+offset_bottom = -0.1760025
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUD/PointsContainer" unique_id=1449899782]
+layout_mode = 2
+
+[node name="GlobalPointsLabel" type="Label" parent="CanvasLayer/HUD/PointsContainer/VBoxContainer" unique_id=1484731104]
+layout_mode = 2
+text = "Global Points: "
+
+[node name="PointsLabel" type="Label" parent="CanvasLayer/HUD/PointsContainer/VBoxContainer" unique_id=1018314038]
+layout_mode = 2
+text = "Your Points: "
+
+[node name="PlayerStatContainer" type="AspectRatioContainer" parent="CanvasLayer/HUD" unique_id=1204845425]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.056
+anchor_right = 0.31100002
+anchor_bottom = 0.30900002
+offset_top = -0.288002
+offset_right = -0.2720337
+offset_bottom = -0.23200989
+ratio = 2.07
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUD/PlayerStatContainer" unique_id=550294204]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer/HUD/PlayerStatContainer/VBoxContainer" unique_id=570877550]
+layout_mode = 2
+text = "Health
+"
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/HUD/PlayerStatContainer/VBoxContainer" unique_id=1021305849]
+modulate = Color(0.87930447, 0, 0.1719341, 1)
+layout_mode = 2
+value = 100.0
+
+[node name="FuelLabel" type="Label" parent="CanvasLayer/HUD/PlayerStatContainer/VBoxContainer" unique_id=1956882461]
+layout_mode = 2
+text = "Fuel
+"
+
+[node name="FuelBar" type="ProgressBar" parent="CanvasLayer/HUD/PlayerStatContainer/VBoxContainer" unique_id=1895148550]
+modulate = Color(0.9254263, 0.7249861, 0, 1)
+layout_mode = 2
+value = 100.0
 
 [connection signal="timeout" from="KnockupTimer" to="." method="_on_knockup_timer_timeout"]
