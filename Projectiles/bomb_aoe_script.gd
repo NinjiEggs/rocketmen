@@ -29,6 +29,9 @@ func _on_hurtbox_body_entered(body: Node3D) -> void:
 	if body.has_method("applyKnockup"):
 		body.applyKnockup(knockupTime, $".", knockIntensity)
 		body.currentAirJumps = body.maxAirJumps
+		
+	if not multiplayer.is_server():
+		return
 	
 	if body.is_in_group("Enemy"):
 		if body.has_method("takeDamage"):
