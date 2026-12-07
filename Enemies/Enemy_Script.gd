@@ -18,17 +18,15 @@ func _physics_process(delta: float) -> void:
 		if playerArray.is_empty() == false:
 			playerRef = playerArray.pick_random()
 	
-	
-	
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
 	if is_instance_valid(playerRef):
 		navAgent.set_target_position(playerRef.global_position)
 		var nextPoint = navAgent.get_next_path_position()
 		velocity = (nextPoint - global_position).normalized() * Speed
 		
+	
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	
 	
 	move_and_slide()
