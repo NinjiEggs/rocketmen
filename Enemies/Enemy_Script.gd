@@ -9,7 +9,8 @@ var Health : float = 100.0
 @onready var navAgent = $NavigationAgent3D
 
 func _physics_process(delta: float) -> void:
-	
+	if not multiplayer.is_server():
+		return
 	
 	# gets a reference to the player if one doesnt exist
 	if playerRef == null:
