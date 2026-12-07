@@ -22,7 +22,8 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(playerRef):
 		navAgent.set_target_position(playerRef.global_position)
 		var nextPoint = navAgent.get_next_path_position()
-		velocity = (nextPoint - global_position).normalized() * Speed
+		velocity.x = (nextPoint - global_position).normalized() * Speed
+		velocity.z = (nextPoint - global_position).normalized() * Speed
 		
 	
 	# Add the gravity.
