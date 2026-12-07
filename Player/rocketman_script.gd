@@ -21,7 +21,7 @@ var lastKnockSource
 
 # other
 var currentWeaponIndex : int = 1
-var Points : int = 0
+@export var Points : int = 0
 
 # movement
 const SPEED = 10.0
@@ -31,7 +31,7 @@ var currentAirJumps : int = maxAirJumps
 var moveDisabled : bool = false
 # statistic upgradeables
 var maxHealth : float = 100
-var currentHealth : float = maxHealth
+@export var currentHealth : float = maxHealth
 var maxFuel : float = 100
 var currentFuel : float = maxFuel
 # weapon
@@ -43,8 +43,10 @@ func _ready() -> void:
 	else:
 		$CanvasLayer.queue_free()
 
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
+	$ServerSynchronizer.set_multiplayer_authority(1)
 	
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
