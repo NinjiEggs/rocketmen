@@ -145,6 +145,8 @@ func takeDamage(Damage : int, Attacker) -> void:
 			Attacker.Points += 100
 		position = get_tree().get_first_node_in_group("PlayerSpawnLocation").global_position
 		currentHealth = maxHealth
+		var spawnPos = get_tree().get_first_node_in_group("PlayerSpawnLocation").global_position
+		Respawn.rpc_id(get_multiplayer_authority(), spawnPos)
 	print ("Health: ", currentHealth)
 
 @rpc("any_peer", "call_local", "reliable")
@@ -160,3 +162,10 @@ func Snipe(targetPath : NodePath) -> void:
 		Target.takeDamage(100, self)
 	elif Target.is_in_group("Player"):
 		Target.takeDamage(70, self)
+
+@rpc("any_peer", "call_local", "reliable")
+func Respawn(spawnPosition: Vector3) -> void:
+	if multiplayer.get_remote_sender_id() != 1:
+		return
+	global_position = spawnPosition
+	velocity = Vector3.ZERO
