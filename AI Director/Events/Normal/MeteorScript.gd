@@ -4,7 +4,7 @@ var Target : Vector3 = Vector3(0, 0, 0)
 
 func _process(delta: float) -> void:
 	if not multiplayer.is_server():
-		return
+		queue_free()
 	
 	var Direction = (Target - self.global_position).normalized()
 	add_constant_central_force(Direction * 50)
