@@ -19,11 +19,16 @@ func _physics_process(delta: float) -> void:
 		if playerArray.is_empty() == false:
 			playerRef = playerArray.pick_random()
 	
-	if is_instance_valid(playerRef):
-		navAgent.set_target_position(playerRef.global_position)
-		var nextPoint = navAgent.get_next_path_position()
-		velocity.x = (nextPoint - global_position).normalized() * Speed
-		velocity.z = (nextPoint - global_position).normalized() * Speed
+	if is_instance_valid(playerRef) and not navAgent.is_navigation_finished():
+		navAgent.target_position = playerRef.global_position
+		var Direction : Vector3 = navAgent.get_next_path_position() - global_position
+		Direction.y = 0
+		Direction = Direction.normalized()
+		velocity.x = Direction.x * Speed
+		velocity.z = Direction.z * Speed
+	else:
+		velocity.x = 0
+		velocity.z = 0
 		
 	
 	# Add the gravity.

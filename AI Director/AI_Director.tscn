@@ -9,9 +9,6 @@
 [node name="AI Director" type="Node" unique_id=2046262066 groups=["AI_Director"]]
 script = ExtResource("1_243s5")
 allowedEvents = Array[ExtResource("2_b0vwn")]([ExtResource("3_wws0t"), ExtResource("4_wws0t"), ExtResource("5_d2p81")])
-favorInfluence = 100
-enableFavorOverride = true
-favorOverride = 2
 
 [node name="Event Handler" type="Node" parent="." unique_id=1188978943]
 
