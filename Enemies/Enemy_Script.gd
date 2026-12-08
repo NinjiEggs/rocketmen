@@ -7,6 +7,9 @@ var jumpVelocity = 4.5
 var Health : float = 100.0
 
 @onready var navAgent = $NavigationAgent3D
+@onready var fuelRef : PackedScene = preload("res://Player/fuel.tscn")
+
+var attackOnCooldown : bool = false
 
 func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
@@ -33,6 +36,15 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 		
 	
+	if $Area3D.body_entered:
+		var overlappingBoddies = $Area3D.get_overlapping_bodies()
+		for i in overlappingBoddies:
+			if i.has_method("takeDamage"):
+				if attackOnCooldown == false:
+					attackOnCooldown = true
+					i.takeDamage(30, self)
+					$AttackCooldown.start()
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -45,4 +57,12 @@ func takeDamage(Damage : int, Attacker) -> void:
 	if Health <= 0.0:
 		if Attacker.is_in_group("Player"):
 			Attacker.Points += 50
+		if multiplayer.is_server():
+			var Fuel = fuelRef.instantiate()
+			Fuel.position = $".".global_position
+			get_tree().current_scene.get_node("FuelBoxes").add_child(Fuel, true)
 		queue_free()
+
+
+func _on_attack_cooldown_timeout() -> void:
+	attackOnCooldown = false

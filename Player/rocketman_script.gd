@@ -22,6 +22,7 @@ var lastKnockSource
 # other
 var currentWeaponIndex : int = 1
 @export var Points : int = 0
+@onready var fuelRef : PackedScene = preload("res://Player/fuel.tscn")
 
 # movement
 const SPEED = 10.0
@@ -29,13 +30,16 @@ const JUMP_VELOCITY = 7
 @export var maxAirJumps : int = 2
 var currentAirJumps : int = maxAirJumps
 var moveDisabled : bool = false
-# statistic upgradeables
+var isDashing : bool = false
+# statistics
 var maxHealth : float = 100
 @export var currentHealth : float = maxHealth
-var maxFuel : float = 100
+@export var maxFuel : float = 500
 var currentFuel : float = maxFuel
+var dashSpeed : float = 50
 # weapon
 var cannon
+
 
 func _ready() -> void:
 	if is_multiplayer_authority():
@@ -51,6 +55,26 @@ func _enter_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
+	
+	if Input.is_action_just_pressed("Dash"):
+		if isDashing == false:
+			isDashing = true
+		else:
+			isDashing = false
+	
+	if currentFuel <= 0:
+		isDashing = false
+		$RocketParticle.visible = false
+	if isDashing == true:
+		$RocketParticle.visible = true
+		var dashDirection = -$CameraPivot/Camera3D.global_transform.basis.z
+		velocity = dashDirection * dashSpeed
+		currentFuel -= 1
+		if currentFuel <= 0:
+			currentFuel = 0
+		print (currentFuel)
+	else:
+		$RocketParticle.visible = false
 	
 	if Input.is_action_pressed("Aim"):
 		match currentWeaponIndex:
@@ -164,7 +188,13 @@ func Snipe(targetPath : NodePath) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func Respawn(spawnPosition: Vector3) -> void:
+	currentFuel = maxFuel
+	isDashing = false
 	if multiplayer.get_remote_sender_id() != 1:
 		return
+	if multiplayer.is_server():
+			var Fuel = fuelRef.instantiate()
+			Fuel.position = $".".global_position
+			get_tree().current_scene.get_node("FuelBoxes").add_child(Fuel, true)
 	global_position = spawnPosition
 	velocity = Vector3.ZERO

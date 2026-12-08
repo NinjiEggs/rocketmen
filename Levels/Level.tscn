@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bkacnsvaflvo" path="res://Enemies/EnemySpawnLocation.tscn" id="5_286st"]
 [ext_resource type="PackedScene" uid="uid://b25tv7hp36poy" path="res://AI Director/Events/Weather/particle_spawn_location.tscn" id="6_q1ycg"]
 [ext_resource type="PackedScene" uid="uid://b7g1e8akb26yi" path="res://AI Director/Events/Normal/MeteorSpawnLocation.tscn" id="7_y3x56"]
+[ext_resource type="PackedScene" uid="uid://binbjjcrk5bde" path="res://Levels/kill_box.tscn" id="8_qc8g6"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_soy7k"]
 vertices = PackedVector3Array(-49.5, 1, 0, -24, 1, 0, -24, 1, -2.5, -22.25, 1, -2.75, -22.5, 1, -49.5, -49.5, 1, -49.5, -20.25, 1, -2.75, -20, 1, -49.5, 35.75, 1, -2.75, 36, 1, 0, 49.5, 1, 0, 49.5, 1, -49.5, -18.5, 1, -2.5, 30.75, 1, -2.75, -18.5, 1, 0, 30.5, 1, 0, -23, 5, -1.75, -23, 5, 1.75, -19.5, 5, 1.75, -19.5, 5, -1.75, 31.5, 5, -1.75, 31.5, 5, 1.75, 35, 5, 1.75, 35, 5, -1.75, -22.75, 1, -1.5, -22.75, 1, 1.5, -19.75, 1, 1.5, -19.75, 1, -1.5, 31.75, 1, -1.5, 31.75, 1, 1.5, 34.75, 1, 1.5, 34.75, 1, -1.5, -24, 1, 2.5, -22.25, 1, 2.75, -49.5, 1, 49.5, -22.5, 1, 49.5, 35.75, 1, 2.75, 49.5, 1, 49.5, -18.5, 1, 2.5, -20.25, 1, 2.75, -20, 1, 49.5, 30.75, 1, 2.75)
@@ -90,18 +91,28 @@ _spawnable_scenes = PackedStringArray("uid://b5uje7eo43owh")
 spawn_path = NodePath("../Players")
 
 [node name="ProjectileSpawner" type="MultiplayerSpawner" parent="." unique_id=1547491447]
-_spawnable_scenes = PackedStringArray("uid://cs6t87r04pi7", "uid://cx4rpappv3sv")
+_spawnable_scenes = PackedStringArray("uid://cs6t87r04pi7", "uid://cx4rpappv3sv", "uid://c2s8ciua60sqa")
 spawn_path = NodePath("../Projectiles")
 
 [node name="EnemySpawner" type="MultiplayerSpawner" parent="." unique_id=2058488412]
 _spawnable_scenes = PackedStringArray("uid://ch6bvekfvbr7f")
 spawn_path = NodePath("../Enemies")
 
+[node name="ParticleSpawner" type="MultiplayerSpawner" parent="." unique_id=388891340]
+_spawnable_scenes = PackedStringArray("uid://csmjhq8h6vpsl")
+spawn_path = NodePath("../ParticleSpawnLocation")
+
+[node name="FuelSpawner" type="MultiplayerSpawner" parent="." unique_id=2138211397]
+_spawnable_scenes = PackedStringArray("uid://c21yo3alu4xoo")
+spawn_path = NodePath("../FuelBoxes")
+
 [node name="Players" type="Node3D" parent="." unique_id=303599265]
 
 [node name="Projectiles" type="Node3D" parent="." unique_id=345904058]
 
 [node name="Enemies" type="Node3D" parent="." unique_id=521786605]
+
+[node name="FuelBoxes" type="Node3D" parent="." unique_id=377843726]
 
 [node name="EnemySpawnLocations" type="Node3D" parent="." unique_id=1596949727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.618988, 0)
@@ -133,3 +144,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 61.9013, 81.61145)
 
 [node name="MeteorSpawnLocation2" parent="MeteorSpawnLocations" unique_id=1858824918 instance=ExtResource("7_y3x56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 61.9013, -97.28234)
+
+[node name="KillBox" parent="." unique_id=1983656807 instance=ExtResource("8_qc8g6")]
+transform = Transform3D(10000000000, 0, 0, 0, 1, 0, 0, 0, 1000000000, -1.0192089, -23.453156, -0.19095802)

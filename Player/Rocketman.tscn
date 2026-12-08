@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://p6ceytbwobq0" path="res://Player/cannon_pivot_script.gd" id="5_2341e"]
 [ext_resource type="Script" uid="uid://bgtq1ws68adq3" path="res://Player/sniper_pivot_reference_script.gd" id="6_8xbvg"]
 [ext_resource type="Script" uid="uid://c45w3ogyp6a7p" path="res://Player/sniper_pivot_script.gd" id="7_jtw23"]
+[ext_resource type="PackedScene" uid="uid://c7b565mg18l7w" path="res://Player/RocketParticle.tscn" id="8_jtw23"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_soy7k"]
 
@@ -191,6 +192,10 @@ text = "Fuel
 [node name="FuelBar" type="ProgressBar" parent="CanvasLayer/HUD/PlayerStatContainer/VBoxContainer" unique_id=1895148550]
 modulate = Color(0.9254263, 0.7249861, 0, 1)
 layout_mode = 2
-value = 100.0
+max_value = 500.0
+value = 500.0
+
+[node name="RocketParticle" parent="." unique_id=603734357 instance=ExtResource("8_jtw23")]
+visible = false
 
 [connection signal="timeout" from="KnockupTimer" to="." method="_on_knockup_timer_timeout"]

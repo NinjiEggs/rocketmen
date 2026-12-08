@@ -4,6 +4,8 @@ var rainParticle : PackedScene = preload("res://AI Director/Events/Weather/rain_
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if not multiplayer.is_server():
+		return
 	var sceneRoot : = get_tree().current_scene
 	var particleSpawners = sceneRoot.get_tree().get_nodes_in_group("ParticleSpawnLocation")
 	var rainToSpawn := rainParticle.instantiate()
