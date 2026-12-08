@@ -9,6 +9,7 @@ func _ready() -> void:
 	print ("Function Entered")
 	if eventScale >= 1.0:
 		var roundedScale = int(roundf(eventScale))
+		roundedScale = clampi(roundedScale, 1, 25)
 		for i in range(roundedScale):
 			var nextSpawner = enemySpawners.pick_random()
 			if nextSpawner.has_method("spawnEnemy"):

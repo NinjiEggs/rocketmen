@@ -19,8 +19,10 @@ func _physics_process(delta: float) -> void:
 		if playerArray.is_empty() == false:
 			playerRef = playerArray.pick_random()
 	
-	if is_instance_valid(playerRef) and not navAgent.is_navigation_finished():
+	if is_instance_valid(playerRef):
 		navAgent.target_position = playerRef.global_position
+	
+	if is_instance_valid(playerRef) and not navAgent.is_navigation_finished():
 		var Direction : Vector3 = navAgent.get_next_path_position() - global_position
 		Direction.y = 0
 		Direction = Direction.normalized()
