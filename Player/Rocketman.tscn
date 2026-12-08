@@ -17,6 +17,8 @@
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vtawm"]
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_au16f"]
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2341e"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -117,6 +119,10 @@ near = 0.001
 [node name="RayCast3D" type="RayCast3D" parent="Weapons/SniperPivot/Sniper" unique_id=1776288260]
 transform = Transform3D(1, 0, 0, 0, -100, -1.509958e-07, 0, 1.509958e-05, -1, 0, 0.987683, 0.007380843)
 collision_mask = 9
+
+[node name="Sniper2" type="MeshInstance3D" parent="Weapons/SniperPivot/Sniper" unique_id=223528910]
+transform = Transform3D(0.5, 0, 0, 0, 1, 4.6566118e-10, 0, -9.3132235e-10, 0.5, 0, 1.5042839, 0.011241198)
+mesh = SubResource("CylinderMesh_au16f")
 
 [node name="KnockupTimer" type="Timer" parent="." unique_id=226439524]
 one_shot = true
