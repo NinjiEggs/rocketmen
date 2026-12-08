@@ -26,7 +26,7 @@ func _on_server_pressed() -> void:
 		print("Couldn't host: ", error_string(err))
 
 func _on_client_pressed() -> void:
-	var err := NetworkManager.join("127.0.0.1")
+	var err := NetworkManager.join($CanvasLayer/IPTextBox.text)
 	print("join() returned: ", error_string(err))
 
 func _on_peer_connected(id: int) -> void:

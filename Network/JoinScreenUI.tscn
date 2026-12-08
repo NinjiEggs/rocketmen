@@ -13,6 +13,19 @@ script = ExtResource("1_au16f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1620935927]
 
+[node name="IPTextBox" type="TextEdit" parent="CanvasLayer" unique_id=1273944239]
+offset_left = 436.0
+offset_top = 349.0
+offset_right = 719.0
+offset_bottom = 381.0
+
+[node name="IPLabel" type="Label" parent="CanvasLayer" unique_id=798368240]
+offset_left = 442.0
+offset_top = 319.0
+offset_right = 482.0
+offset_bottom = 342.0
+text = "IP Address"
+
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer" unique_id=1074259460]
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,11 +42,12 @@ layout_mode = 2
 
 [node name="Server" type="Button" parent="CanvasLayer/AspectRatioContainer/VBoxContainer" unique_id=631120465]
 layout_mode = 2
-text = "Server"
+text = "Host"
 
 [node name="Client" type="Button" parent="CanvasLayer/AspectRatioContainer/VBoxContainer" unique_id=1862518065]
 layout_mode = 2
-text = "Client"
+text = "Join
+"
 
 [connection signal="pressed" from="CanvasLayer/AspectRatioContainer/VBoxContainer/Server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="CanvasLayer/AspectRatioContainer/VBoxContainer/Client" to="." method="_on_client_pressed"]

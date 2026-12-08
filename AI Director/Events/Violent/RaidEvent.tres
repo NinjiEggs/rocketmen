@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Event" format=3 uid="uid://bdqggc24luyxn"]
+
+[ext_resource type="Script" uid="uid://cayy2x70xyocs" path="res://AI Director/Events/Event_Class.gd" id="1_ttbv4"]
+
+[resource]
+script = ExtResource("1_ttbv4")
+eventScript = "res://AI Director/Events/Violent/RaidEventScript.gd"
+eventType = 2
+metadata/_custom_type_script = "uid://cayy2x70xyocs"

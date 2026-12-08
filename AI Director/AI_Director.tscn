@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1n1utm2qfkvd" path="res://AI Director/ai_director_script.gd" id="1_243s5"]
 [ext_resource type="Script" uid="uid://cayy2x70xyocs" path="res://AI Director/Events/Event_Class.gd" id="2_b0vwn"]
-[ext_resource type="Resource" uid="uid://bdqggc24luyxn" path="res://AI Director/Events/Raid/RaidEvent.tres" id="3_wws0t"]
+[ext_resource type="Resource" uid="uid://bdqggc24luyxn" path="res://AI Director/Events/Violent/RaidEvent.tres" id="3_wws0t"]
 [ext_resource type="Resource" uid="uid://d3eirfau5vvg5" path="res://AI Director/Events/Weather/RainEvent.tres" id="4_wws0t"]
 [ext_resource type="Resource" uid="uid://denfprylwa4pl" path="res://AI Director/Events/Normal/MeteorEvent.tres" id="5_d2p81"]
 
